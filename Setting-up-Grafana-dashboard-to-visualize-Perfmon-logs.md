@@ -34,21 +34,24 @@ Extract files in below zip
 
  
 
-3.	Initial setup tools
-3.1	Launch Tools
+##3.	Initial setup tools
+
+####3.1	Launch Tools
 1.	Execute “Launch Influx”
 2.	Execute “Launch Grafana”
-3.2	Create grafana User
+
+####3.2	Create grafana User
 
 Grafana uses a separate user name for accessing Influx DB.
 Update below URL with username and password, copy paste to a browser
 http://localhost:8086/query?q=CREATE+USER+test1+WITH+PASSWORD+%27test123%27 
-3.3	Setup data source in Grafana
+
+####3.3	Setup data source in Grafana
 
 1.	Open grafana http://localhost:3000/
 2.	Add datasource (update the dbname (you will use it in next section as well), username and password used in 3.2)
  
-4.	Import Perfmon logs
+##4.	Import Perfmon logs
 
 Make sure you have Influx process running. Then you can import the perfmon logs directly. If you want to pull every single counter to grafana, its just 
 
