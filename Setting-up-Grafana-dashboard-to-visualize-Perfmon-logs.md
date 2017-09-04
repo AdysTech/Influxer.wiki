@@ -13,18 +13,14 @@ c)	Grafana – Open source graphing engine and data visualizer
 
 The tools help to visualize the data, and correlate different data points with each other.
 
-##2.	Download tools
+## 2.	Download tools
 Links for tools as of time writing this. Download the latest version of the tools as open source tools change faster.
 
-1. Grafana
-https://grafanarel.s3.amazonaws.com/winbuilds/dist/grafana-2.1.3.windows-x64.zip
+1. [Grafana](https://grafana.com/grafana/download) 
 
-2. InfluxDB 
-https://github.com/AdysTech/Influxer/releases/download/v0.0.1.1/influxd.exe
+2. [InfluxDB](https://portal.influxdata.com/downloads)
 
-3. Influxer
-https://github.com/AdysTech/Influxer/releases/download/v0.0.1.1/Influxer.exe
-https://github.com/AdysTech/Influxer/releases/download/v0.0.1.1/influxdb.conf
+3. [Influxer](https://ci.appveyor.com/api/projects/AdysTech/Influxer/artifacts/Influxer/bin/InfluxerLatest.zip?branch=master)
 
 Place all tools in one folder
 
@@ -34,29 +30,25 @@ Extract files in below zip
 
  
 
-##3.	Initial setup tools
+## 3.	Initial setup tools
 
-####3.1	Launch Tools
-1.	Execute “Launch Influx”
-2.	Execute “Launch Grafana”
+#### 3.1	Launch Tools
+1.	Launch Influx db engine
+2.	Launch Grafana
 
-####3.2	Create grafana User
 
-Grafana uses a separate user name for accessing Influx DB.
-Update below URL with username and password, copy paste to a browser
-http://localhost:8086/query?q=CREATE+USER+test1+WITH+PASSWORD+%27test123%27 
-
-####3.3	Setup data source in Grafana
+#### 3.2	Setup data source in Grafana
 
 1.	Open grafana http://localhost:3000/
-2.	Add datasource (update the dbname (you will use it in next section as well), username and password used in 3.2)
+2.	Add influxdb datasource follow [grafana guide](http://docs.grafana.org/features/datasources/influxdb/)
+
  
-##4.	Import Perfmon logs
+## 4.	Import Perfmon logs
 
 Make sure you have Influx process running. Then you can import the perfmon logs directly. If you want to pull every single counter to grafana, its just 
 
-Influxer.exe  -influx http://localhost:8086 -dbname somedbname-tags "application=appname" -input "path to csv file"
+Influxer.exe  -input "path to csv file"
 
-5.	Setup dashboard
-Import the dashboard templates provided along with this document (Dashboards - > Import)
+## 5.	Setup dashboard
+Import the dashboard templates by saving [content of this wikipage](https://github.com/AdysTech/Influxer/wiki/Perfmon-Visualization-grafana-template) to a .json file (Dashboards - > Import)  
  
